@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Chrono-Log
+
+**The Chrono-Log** is a time-traveling blog platform built with **Next.js 16**. It enforces strict temporal causality, ensuring that content is only accessible when the user's browser is synchronized with the specific era of the post.
+
+## Features
+
+- **Temporal Middleware**: Custom middleware intercepts every request to verify the `X-Chrono-Time` cookie. Unauthorized temporal jumps result in a redirection to the Time Paradox page.
+- **Time Dial (Shomoy Chaka)**: A specialized interface allowing users to manipulate their temporal coordinates using Unix timestamps or Roman Numerals.
+- **Dynamic Eras**:
+  - **Past Mode**: When navigating to years prior to 2025, the application renders in a unique Right-to-Left (RTL) layout to simulate retrograde temporal flow.
+  - **Future/Present Mode**: Standard linear time visualization.
+- **Backward Search**: To retrieve archival data, queries must be inverted (e.g., "History" becomes "yrotsiH").
+- **Server-Side Temporal State**: Utilizes Next.js Server Actions to mutate temporal cookies securely.
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Styling**: Custom CSS (No frameworks), utilizing `Creepster` and `Vt323` fonts for aesthetic distinctiveness.
+- **Utilities**: `romans` for numeral conversion.
 
 ## Getting Started
 
-First, run the development server:
+1.  **Clone the repository**:
+    ```bash
+    git clone https://github.com/12345Shahid/The-Chrono-Log.git
+    cd The-Chrono-Log
+    ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3.  **Run the development server**:
+    ```bash
+    npm run dev
+    ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4.  **Open the portal**:
+    Navigate to [http://localhost:3000](http://localhost:3000). You will likely encounter a Time Paradox immediately. Use the Time Dial to synchronize your era.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## License
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
